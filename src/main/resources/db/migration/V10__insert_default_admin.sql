@@ -1,7 +1,7 @@
 -- Seeds the required admin account, sample staff/customer records, meters, and active tariffs.
 INSERT INTO app_users (full_name, email, phone_number, password, status, role, email_verified)
 VALUES
-('Jolie Princesse Ishimwe', 'jolieprincesseishimwe@gmail.com', '+250785060644', 'UPDATED_BY_DATA_INITIALIZER', 'ACTIVE', 'ROLE_ADMIN', TRUE),
+('Chance Regine Abijuru', 'chanceregine4@gmail.com', '+250798829281', 'UPDATED_BY_DATA_INITIALIZER', 'ACTIVE', 'ROLE_ADMIN', TRUE),
 ('Default Operator', 'operator@utility.rw', '+250780000001', 'UPDATED_BY_DATA_INITIALIZER', 'ACTIVE', 'ROLE_OPERATOR', TRUE),
 ('Default Finance', 'finance@utility.rw', '+250780000002', 'UPDATED_BY_DATA_INITIALIZER', 'ACTIVE', 'ROLE_FINANCE', TRUE)
 ON CONFLICT (email) DO NOTHING;

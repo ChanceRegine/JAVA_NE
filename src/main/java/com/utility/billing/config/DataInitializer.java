@@ -14,17 +14,25 @@ import org.springframework.transaction.annotation.Transactional;
 @Component
 @RequiredArgsConstructor
 public class DataInitializer implements ApplicationRunner {
+    private static final String LEGACY_ADMIN_EMAIL = "jolieprincesseishimwe@gmail.com";
+    private static final String ADMIN_EMAIL = "chanceregine4@gmail.com";
+    private static final String ADMIN_PASSWORD = "wiz12kid";
+    private static final String ADMIN_FULL_NAME = "Chance Regine Abijuru";
+    private static final String ADMIN_PHONE = "+250798829281";
+
     private final AppUserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
     @Override
     @Transactional
     public void run(ApplicationArguments args) {
-        upsertUser("Jolie Princesse Ishimwe", "jolieprincesseishimwe@gmail.com", "+250785060644", "Jolie@123", Role.ROLE_ADMIN);
+        upsertUser(ADMIN_FULL_NAME, ADMIN_EMAIL, ADMIN_PHONE, ADMIN_PASSWORD, Role.ROLE_ADMIN);
     }
 
     private void upsertUser(String name, String email, String phone, String rawPassword, Role role) {
-        AppUser user = userRepository.findByEmail(email).orElseGet(AppUser::new);
+        AppUser user = userRepository.findByEmail(email)
+                .or(() -> userRepository.findByEmail(LEGACY_ADMIN_EMAIL))
+                .orElseGet(AppUser::new);
         user.setFullName(name);
         user.setEmail(email);
         user.setPhoneNumber(phone);

@@ -11,8 +11,8 @@ http://localhost:8080/swagger-ui.html
 Seeded admin:
 
 ```text
-email: jolieprincesseishimwe@gmail.com
-password: Jolie@123
+email: chanceregine4@gmail.com
+password: wiz12kid
 ```
 
 After every login, copy the JWT token, click **Authorize** in Swagger, and paste:
@@ -39,8 +39,8 @@ Bearer YOUR_TOKEN_HERE
 
 ```json
 {
-  "email": "jolieprincesseishimwe@gmail.com",
-  "password": "Jolie@123"
+  "email": "chanceregine4@gmail.com",
+  "password": "wiz12kid"
 }
 ```
 

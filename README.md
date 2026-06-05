@@ -10,10 +10,10 @@ Java 17, Spring Boot 3, Spring Security 6, JWT with `jjwt`, Spring Data JPA, Pos
 
 The required administrator is seeded and normalized at startup with BCrypt:
 
-- Email: `jolieprincesseishimwe@gmail.com`
-- Password: `Jolie@123`
-- Full name: `Jolie Princesse Ishimwe`
-- Phone: `+250785060644`
+- Email: `chanceregine4@gmail.com`
+- Password: `wiz12kid`
+- Full name: `Chance Regine Abijuru`
+- Phone: `+250798829281`
 - Role: `ROLE_ADMIN`
 
 The admin can upgrade users to `ROLE_OPERATOR`, `ROLE_FINANCE`, or `ROLE_CUSTOMER` through `PATCH /api/users/{id}/role`.
